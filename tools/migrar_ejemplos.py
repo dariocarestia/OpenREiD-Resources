@@ -51,13 +51,17 @@ def read_manifest(path):
         return json.loads(archive.read("openreid.json"))
 
 
-def output_name(path, used, schema):
-    base = re.sub(r"[-\s]v\d+$", "", path.stem, flags=re.I)
-    for candidate in (f"{base}-v{schema}", f"{path.stem}-v{schema}", f"{path.parent.name}-{path.stem}-v{schema}"):
-        if candidate.lower() not in used:
-            used.add(candidate.lower())
-            return candidate
-    raise RuntimeError(f"Nombre de salida repetido para {path}")
+def base_name(path):
+    """Nombre de la red sin el sufijo de versión: 13n-v2, 13n-v3 y 13n-SCHEMA_VERSION_3
+    son la misma red."""
+    return re.sub(r"[-_\s](?:v|schema_version_)\d+$", "", path.stem, flags=re.I)
+
+
+def schema_number(path):
+    try:
+        return int((read_manifest(path) or {}).get("schema_version", -1))
+    except (TypeError, ValueError):
+        return -1
 
 
 def source_layers(folder):
@@ -262,7 +266,7 @@ def main():
     if destination.exists():
         raise SystemExit(f"Ya existe {destination}: bórrela o renómbrela antes de volver a migrar.")
     qgis.utils.iface = MagicMock()
-    seen, used, rows = {}, set(), []
+    seen, rows, candidates = {}, [], {}
     sources = sorted(path for path in EXAMPLES.rglob("*.reid")
                      if "templates" not in path.parts and destination not in path.parents)
     for path in sources:
@@ -275,7 +279,18 @@ def main():
             rows.append((str(relative), "-", "-", f"idéntica a {seen[digest]}, no se repite", []))
             continue
         seen[digest] = str(relative)
-        target = destination / f"{output_name(path, used, schema)}.reid"
+        candidates.setdefault(base_name(path).lower(), []).append(path)
+    # Cada red se migra una sola vez, desde su versión de esquema más alta.
+    selected = []
+    for versions in candidates.values():
+        versions.sort(key=lambda p: (schema_number(p), str(p)), reverse=True)
+        selected.append(versions[0])
+        for older in versions[1:]:
+            rows.append((str(older.relative_to(EXAMPLES)), str(schema_number(older)), "-",
+                         f"versión anterior de {versions[0].relative_to(EXAMPLES)}, no se migra", []))
+    for path in sorted(selected):
+        relative = path.relative_to(EXAMPLES)
+        target = destination / f"{base_name(path)}-v{schema}.reid"
         with tempfile.TemporaryDirectory(prefix="openreid-migracion-", ignore_cleanup_errors=True) as temporary:
             work = Path(temporary)
             try:
