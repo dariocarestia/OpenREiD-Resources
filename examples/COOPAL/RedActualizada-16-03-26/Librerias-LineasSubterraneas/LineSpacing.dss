@@ -1,0 +1,9 @@
+// ======================================================
+// LineSpacing - arreglos típicos enterrados en MKS
+// h negativo = enterrado bajo nivel del suelo
+// ======================================================
+New LineSpacing.SP_CN_COMPACTO nconds=3 nphases=3 units=m x=(-0.026, 0.000, 0.026) h=(-1.045, -1.000, -1.045)
+New LineSpacing.SP_CN_MEDIO nconds=3 nphases=3 units=m x=(-0.060, 0.000, 0.060) h=(-1.100, -1.050, -1.100)
+New LineSpacing.SP_CN_ANCHO nconds=3 nphases=3 units=m x=(-0.1524, 0.000, 0.1524) h=(-1.2192, -1.2192, -1.2192)
+New LineSpacing.SP_TS_COMPACTO nconds=3 nphases=3 units=m x=(-0.035, 0.000, 0.035) h=(-1.000, -0.980, -1.000)
+New LineSpacing.SP_TS_MEDIO nconds=3 nphases=3 units=m x=(-0.080, 0.000, 0.080) h=(-1.100, -1.050, -1.100)

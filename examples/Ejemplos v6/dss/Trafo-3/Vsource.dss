@@ -1,0 +1,1 @@
+New Circuit.source bus1=source.1.2.3 pu=1.0 basekv=4.16 r1=0.005 r0=0.005 x1=0.02 x0=0.015 phases=3

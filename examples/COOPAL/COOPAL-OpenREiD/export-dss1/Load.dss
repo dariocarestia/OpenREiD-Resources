@@ -1,0 +1,5 @@
+New Load.476f879b-b88d-4159-9328-e53c9cc039e6 phases=3 bus1=c36135fb-5f4a-4773-ba37-d156b6d3be63.1.2.3 kv=13.2 kw=500 pf=0.8 status=variable model=1 CVRwatts=1.0 CVRvars=2.0 class=1 conn=wye
+New Load.02953e5f-518d-4b91-bd32-541f874d02e2 phases=3 bus1=4e276a71-9c68-4d0e-bdbd-55740356e4a6.1.2.3 kv=13.2 kw=500 pf=0.8 status=variable model=1 CVRwatts=1.0 CVRvars=2.0 class=1 conn=wye
+New Load.9feae616-0e30-424a-bab5-e7650a333f56 phases=3 bus1=0e077198-47a0-4e34-98f3-7d7f7e5183da.1.2.3 kv=13.2 kw=500 pf=0.8 status=variable model=1 CVRwatts=1.0 CVRvars=2.0 class=1 conn=wye
+New Load.6940bcc8-3748-4fba-8ee3-66c8946dd6de phases=3 bus1=0bc5e94f-90eb-4829-b96e-e86ed17ae909.1.2.3 kv=13.2 kw=1500 pf=0.8 status=variable model=1 CVRwatts=1.0 CVRvars=2.0 class=1 conn=wye
+New Load.f28382d0-7ff1-46e8-bb2c-bec89c1c37a4 phases=3 bus1=fee784e9-27b6-40d1-a685-751e8a325c80.1.2.3 kv=13.2 kw=1200 pf=0.8 status=variable model=1 CVRwatts=1.0 CVRvars=2.0 class=1 conn=wye

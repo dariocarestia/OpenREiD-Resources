@@ -1,0 +1,1 @@
+New PVSystem.2529e90a-ce48-408b-a0a9-762f8b5a93b2 phases=3 bus1=0842a6ca-f8e1-4a58-817c-a32f460c0bd4.1.2.3 kv=4.16 irradiance=1.0 pmpp=2000.0 temperature=25.0 kva=2500.0 effcurve=gfv01e_0100 daily=gfv01i_0100 tdaily=gfv01t_0100 conn=wye model=1 vminpu=0.9 vmaxpu=1.1 limitcurrent=false balanced=false %r=0 %x=0 controlmode=gfl amplimitgain=0.8

@@ -1,0 +1,7 @@
+New LineSpacing.spacing_13_2 nconds=3 nphases=3 units=m x=(-0.5, 0, 0.5) h=(10, 10, 10)
+New LineSpacing.spacing_33 nconds=3 nphases=3 units=m x=(-1.1, 0, 1.1) h=(10, 10, 10)
+New LineSpacing.sp_cn_compacto nconds=3 nphases=3 units=m x=(-0.026, 0.000, 0.026) h=(-1.045, -1.000, -1.045)
+New LineSpacing.sp_cn_medio nconds=3 nphases=3 units=m x=(-0.060, 0.000, 0.060) h=(-1.100, -1.050, -1.100)
+New LineSpacing.sp_cn_ancho nconds=3 nphases=3 units=m x=(-0.1524, 0.000, 0.1524) h=(-1.2192, -1.2192, -1.2192)
+New LineSpacing.sp_ts_compacto nconds=3 nphases=3 units=m x=(-0.035, 0.000, 0.035) h=(-1.000, -0.980, -1.000)
+New LineSpacing.sp_ts_medio nconds=3 nphases=3 units=m x=(-0.080, 0.000, 0.080) h=(-1.100, -1.050, -1.100)

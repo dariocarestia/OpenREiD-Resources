@@ -1,0 +1,5 @@
+new loadshape.verano-habil npts=24 interval=1 csvfile=verano-habil.csv
+new loadshape.verano-feriado npts=24 interval=1 csvfile=verano-feriado.csv
+new loadshape.invierno-habil npts=24 interval=1 csvfile=invierno-habil.csv
+new loadshape.invierno-feriado npts=24 interval=1 csvfile=invierno-feriado.csv
+

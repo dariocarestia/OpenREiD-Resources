@@ -1,0 +1,4 @@
+New Transformer.TR1 phases=3 wdg=1 bus=TR1-33.1.2.3 kv=33.0 kVA=2000 wdg=2 tap=1.0 bus=TR1-13.1.2.3 kv=13.20 kVA=2000 %imag=0 %loadloss=1 %noloadloss=0 XHL=8.0 conns=[delta, wye, ] ppm_antifloat=1
+New Transformer.TR2 phases=3 wdg=1 bus=TR2-33.1.2.3 kv=33.0 kVA=2000 wdg=2 tap=1.0 bus=TR2-13.1.2.3 kv=13.20 kVA=2000 %imag=0 %loadloss=1 %noloadloss=0 XHL=8.0 conns=[delta, wye, ] ppm_antifloat=1
+New Transformer.TR3 phases=3 wdg=1 bus=TR3-33.1.2.3 kv=33.0 kVA=5000 wdg=2 tap=1.0 bus=TR3-13.1.2.3 kv=13.20 kVA=5000 %imag=0 %loadloss=1 %noloadloss=0 XHL=8.0 conns=[delta, wye, ] ppm_antifloat=1
+New Transformer.TR4 phases=3 wdg=1 bus=TR4-33.1.2.3 kv=33.0 kVA=5000 wdg=2 tap=1.0 bus=TR4-13.1.2.3 kv=13.20 kVA=5000 %imag=0 %loadloss=1 %noloadloss=0 XHL=8.0 conns=[delta, wye, ] ppm_antifloat=1

@@ -1,0 +1,24 @@
+[general]
+name=OpenREiD
+qgisMinimumVersion=3.40
+qgisMaximumVersion=3.99
+description=Herramienta para modelado y simulación de redes de distribución eléctrica
+about=Complemento de QGIS para la gestión y optimización de redes eléctricas de distribución.
+version=1.2.0
+author=Instituto de Energía Eléctrica (UNSJ–CONICET)
+email=dcarestia@iee-unsjconicet.org
+experimental=True
+deprecated=False
+tags=power systems, smart grids, opendss, gis, qgis, reid, distribution networks
+homepage=https://iee-unsjconicet.org/reid/
+repository=https://sourceforge.net/u/repoieeunsjconi/profile/
+tracker=https://sourceforge.net/u/repoieeunsjconi/profile/
+icon=resources/iconos/open_reid.png
+category=Vector
+
+
+
+
+
+
+

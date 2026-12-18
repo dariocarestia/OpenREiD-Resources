@@ -1,0 +1,15 @@
+New Swtcontrol.252/01 SwitchedObj=Line.Ant33-TR1-33 SwitchedTerm=1 State=closed
+New Swtcontrol.252/03 SwitchedObj=Line.Ant33-TR3-33 SwitchedTerm=1 State=closed
+New Swtcontrol.252/04 SwitchedObj=Line.Ant33-TR4-33 SwitchedTerm=1 State=closed
+New Swtcontrol.52AD5 SwitchedObj=Line.Barra13-4E SwitchedTerm=1 State=closed
+New Swtcontrol.52AC2 SwitchedObj=Line.Barra13-34 SwitchedTerm=1 State=open
+New Swtcontrol.52AD4 SwitchedObj=Line.Sal-DistD SwitchedTerm=1 State=closed
+New Swtcontrol.52AD3 SwitchedObj=Line.Sal-DistC SwitchedTerm=1 State=closed
+New Swtcontrol.52AD2 SwitchedObj=Line.Sal-DistB SwitchedTerm=1 State=closed
+New Swtcontrol.52AC1 SwitchedObj=Line.Barra13-12 SwitchedTerm=2 State=open
+New Swtcontrol.52AD1 SwitchedObj=Line.Barra13-1A SwitchedTerm=1 State=closed
+New Swtcontrol.52AT1 SwitchedObj=Line.TR1-13-Barra13 SwitchedTerm=2 State=closed
+New Swtcontrol.52AT2 SwitchedObj=Line.TR2-13-Barra13 SwitchedTerm=2 State=open
+New Swtcontrol.52AT3 SwitchedObj=Line.TR3-13-Barra13 SwitchedTerm=2 State=closed
+New Swtcontrol.52AT4 SwitchedObj=Line.TR4-13-Barra13 SwitchedTerm=2 State=closed
+New Swtcontrol.252/02 SwitchedObj=Line.Ant33-TR2-33 SwitchedTerm=1 State=open

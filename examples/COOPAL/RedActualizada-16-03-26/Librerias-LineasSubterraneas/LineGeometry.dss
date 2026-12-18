@@ -1,0 +1,13 @@
+// ======================================================
+// LineGeometry - bibliotecas asociadas
+// ======================================================
+// --- Concentric Neutral ---
+New LineGeometry.G_CN_AL400_15kV nconds=3 nphases=3 spacing=SP_CN_COMPACTO cncables=(CN_AL400_15kV, CN_AL400_15kV, CN_AL400_15kV)
+New LineGeometry.G_CN_AL240_15kV nconds=3 nphases=3 spacing=SP_CN_MEDIO cncables=(CN_AL240_15kV, CN_AL240_15kV, CN_AL240_15kV)
+New LineGeometry.G_CN_AL185_15kV nconds=3 nphases=3 spacing=SP_CN_MEDIO cncables=(CN_AL185_15kV, CN_AL185_15kV, CN_AL185_15kV)
+New LineGeometry.G_CN_AL120_15kV nconds=3 nphases=3 spacing=SP_CN_ANCHO cncables=(CN_AL120_15kV, CN_AL120_15kV, CN_AL120_15kV)
+// --- Tape Shield ---
+New LineGeometry.G_TS_AL400_15kV nconds=3 nphases=3 spacing=SP_TS_COMPACTO tscables=(TS_AL400_15kV, TS_AL400_15kV, TS_AL400_15kV)
+New LineGeometry.G_TS_AL240_15kV nconds=3 nphases=3 spacing=SP_TS_MEDIO tscables=(TS_AL240_15kV, TS_AL240_15kV, TS_AL240_15kV)
+New LineGeometry.G_TS_AL185_15kV nconds=3 nphases=3 spacing=SP_TS_MEDIO tscables=(TS_AL185_15kV, TS_AL185_15kV, TS_AL185_15kV)
+New LineGeometry.G_TS_AL120_15kV nconds=3 nphases=3 spacing=SP_TS_COMPACTO tscables=(TS_AL120_15kV, TS_AL120_15kV, TS_AL120_15kV)

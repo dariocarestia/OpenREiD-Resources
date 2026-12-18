@@ -1,0 +1,724 @@
+OpenREiD - Ayuda y Manual de Uso
+=================================
+
+OpenREiD permite crear, editar, importar, exportar y simular redes
+electricas de distribucion dentro de QGIS. El modelo de red se mantiene
+persistido en capas QGIS y se exporta a archivos OpenDSS para realizar
+calculos electricos mediante AltDSS-Python (DSS-Extensions).
+
+Este manual resume el flujo de trabajo, las capas disponibles, sus
+atributos principales y las reglas practicas de modelado.
+
+
+--------------------------------------------------------------------
+1. REQUISITOS
+--------------------------------------------------------------------
+
+- QGIS 3.40 o superior.
+- AltDSS-Python instalado en el Python usado por QGIS.
+
+Instalacion:
+
+  Windows: abrir OSGeo4W Shell y ejecutar:
+           python -m pip install altdss
+
+  Linux:   usar el Python asociado al entorno QGIS:
+           python3 -m pip install altdss
+
+Verificacion:
+
+  python -c "from altdss import altdss; print('OK')"
+
+Luego de instalar, cerrar y volver a abrir QGIS.
+
+
+--------------------------------------------------------------------
+2. FLUJO DE TRABAJO GENERAL
+--------------------------------------------------------------------
+
+1) Crear o abrir una red .reid desde Gestion de redes.
+2) Editar la red en el grupo RED: nodos, lineas, cargas, trafos,
+   capacitores, generadores, sistemas fotovoltaicos, fuente y aparatos
+   de maniobra/proteccion.
+3) Editar o importar librerias en el grupo LIB.
+4) Importar o exportar modelos OpenDSS cuando sea necesario.
+5) Ejecutar flujo de potencia: instantaneo o 24 hs.
+6) Revisar resultados en CALC/FLUJO DE POTENCIA.
+7) Guardar la red .reid.
+
+La red editable vive en capas QGIS. Los archivos .dss generados son una
+representacion operativa de ese modelo para resolver calculos.
+
+
+--------------------------------------------------------------------
+3. ORGANIZACION DE CAPAS
+--------------------------------------------------------------------
+
+RED
+  Contiene el modelo electrico editable.
+
+LIB
+  Contiene librerias DSS reutilizables: LineCode, LineGeometry,
+  LineSpacing, WireData, CNData, TSData, LoadShape, TShape, XYCurve,
+  TCC_Curve, XfmrCode y settings.
+
+CALC
+  Contiene resultados de calculos.
+
+CALC/FLUJO DE POTENCIA
+  Contiene las capas generadas por el ultimo flujo de potencia:
+  v_en_nodos, flujo_en_lineas, flujo_en_cargas y sumario.
+
+
+--------------------------------------------------------------------
+4. IMPORTACION Y EXPORTACION OPENDSS
+--------------------------------------------------------------------
+
+Importacion
+  OpenREiD puede importar una red desde un Master.dss. Los elementos
+  electricos se convierten a capas QGIS y las librerias DSS se cargan
+  en el grupo LIB cuando estan disponibles.
+
+Exportacion
+  OpenREiD exporta el estado actual de las capas a archivos .dss. Para
+  los calculos de flujo se genera una carpeta power-flow con Master.dss
+  y los archivos de elementos/librerias.
+
+CSV externos
+  Si una curva DSS usa csvfile, OpenREiD intenta conservar la referencia
+  y ademas incrustar los datos en atributos persistidos como mult, temp
+  o points. Asi el archivo .reid no depende de archivos externos.
+
+
+--------------------------------------------------------------------
+5. CALCULO DE FLUJO DE POTENCIA
+--------------------------------------------------------------------
+
+OpenREiD dispone de dos modos principales:
+
+Snapshot
+  Calcula un flujo instantaneo con el estado actual de la red.
+
+24 hs
+  Resuelve 24 puntos horarios, desde hora 0 hasta hora 23. Durante el
+  calculo se muestra una barra de progreso. Las series se guardan en
+  campos de texto compactos y se visualizan mediante un selector horario.
+
+Curvas para 24 hs
+  - Load.daily referencia LoadShape.
+  - Generator.daily referencia LoadShape.
+  - PVSystem.daily referencia LoadShape.
+  - PVSystem.Tdaily referencia TShape.
+  - PVSystem.EffCurve referencia XYCurve.
+
+Recomendacion: usar curvas de 24 puntos y, cuando corresponda,
+interval=1.
+
+ControlMode
+  El campo settings.control_mo define el modo de control usado por
+  OpenDSS. Valores aceptados: AUTO, OFF, STATIC, EVENT y TIME. En AUTO,
+  OpenREiD usa OFF para calculo snapshot, 24 hs y exportacion de flujo,
+  evitando operaciones no deseadas de protecciones durante flujos de
+  carga. Si se elige STATIC, EVENT o TIME, fusibles, reles y
+  reconectadores pueden operar segun sus ajustes.
+
+
+--------------------------------------------------------------------
+6. RESULTADOS DE FLUJO DE POTENCIA
+--------------------------------------------------------------------
+
+v_en_nodos
+  Resultado de tension en nodos.
+
+  Campos:
+  - id
+  - kVBaseLL
+  - pu1
+  - pu1_24h        solo en calculos 24 hs
+
+flujo_en_lineas
+  Resultado de potencia en lineas.
+
+  Campos:
+  - id
+  - start_node
+  - P_Activa       alias visual P.Activa
+  - P_Reactiva     alias visual P.Reactiva
+  - kVBaseLL
+  - P_24h          solo en calculos 24 hs
+  - Q_24h          solo en calculos 24 hs
+
+flujo_en_cargas
+  Resultado de potencia en cargas.
+
+  Campos:
+  - id
+  - P_Activa       alias visual P.Activa
+  - P_Reactiva     alias visual P.Reactiva
+  - P_24h          solo en calculos 24 hs
+  - Q_24h          solo en calculos 24 hs
+
+sumario
+  Resumen general del flujo de potencia.
+
+  Campos:
+  - fecha
+  - hora
+  - max_pu_v
+  - min_pu_v
+  - p_total
+  - q_total
+  - p_loss_tot
+  - q_loss_tot
+  - mode
+
+Visibilidad de resultados
+  En el primer calculo queda visible v_en_nodos por defecto. En
+  recalculos posteriores OpenREiD conserva la visibilidad elegida por el
+  usuario en las capas de resultados.
+
+Selector horario 24 hs
+  Cuando existen resultados 24 hs y el grupo CALC/FLUJO DE POTENCIA esta
+  visible, aparece un selector de hora. Al cambiar la hora se actualizan
+  los campos escalares usados por los estilos: pu1, P_Activa y
+  P_Reactiva.
+
+
+--------------------------------------------------------------------
+7. CAPAS DE RED (RED)
+--------------------------------------------------------------------
+
+7.1 nodos
+---------
+Representan barras electricas.
+
+Campos:
+- id              nombre de barra usado por los elementos conectados.
+- kVBaseLL        tension base de barra, normalmente linea-linea.
+- pu1             tension en por unidad calculada para la barra.
+
+
+7.2 lineas
+----------
+Elemento OpenDSS: Line.
+
+Representan tramos electricos entre dos nodos.
+
+Campos:
+- id              nombre del objeto Line.
+- start_node      barra del primer terminal; equivale a bus1.
+- start_ph        nodos/fases explicitamente conectados en bus1.
+- end_node        barra del segundo terminal; equivale a bus2.
+- end_ph          nodos/fases explicitamente conectados en bus2.
+- length          longitud de linea; debe concordar con units.
+- units           unidades de longitud: mi, kft, km, m, ft, in o cm.
+- r1, x1          resistencia y reactancia de secuencia positiva.
+- r0, x0          resistencia y reactancia de secuencia cero.
+- c1, c0          capacitancia de secuencia positiva y cero en nF/longitud.
+- phases          numero de fases de la linea.
+- linecode        nombre de LineCode con las impedancias de la linea.
+- geometry        LineGeometry usado para calcular constantes de linea.
+- kVBaseLL        resultado/calculo auxiliar.
+- P.Activa        resultado/calculo auxiliar.
+- P.Reactiva      resultado/calculo auxiliar.
+
+Reglas de exportacion:
+- Si linecode tiene valor, se exporta Line con linecode.
+- Si no hay linecode y geometry tiene valor, se exporta Line con Geometry.
+- Si no hay linecode ni geometry, se exportan parametros explicitos.
+
+
+7.3 cargas
+----------
+Elemento OpenDSS: Load.
+
+Campos:
+- id              nombre del objeto Load.
+- start_node      barra donde se conecta la carga; equivale a bus1.
+- start_ph        nodos/fases explicitamente conectados en bus1.
+- kv              tension nominal; LL en 2/3 fases, real en otros casos.
+- kw              kW base totales de la carga.
+- pf              factor de potencia; negativo para factor adelantado.
+- NumCust         numero de clientes representados por la carga.
+- status          Variable, Fixed o Exempt para aplicar multiplicadores.
+- model           codigo del modelo de variacion con tension.
+- cvrwatts        reduccion porcentual de watts por 1% menor tension.
+- cvrvars         reduccion porcentual de vars por 1% menor tension.
+- class           entero usado para clasificar cargas.
+- daily           LoadShape diario, usualmente de 24 horas.
+- phases          numero de fases; la carga se reparte entre fases.
+- conn            conexion wye/LN o delta/LL.
+- P.Activa        resultado/calculo auxiliar.
+- P.Reactiva      resultado/calculo auxiliar.
+
+
+7.4 transformadores
+-------------------
+Elemento OpenDSS: Transformer.
+
+Campos:
+- id              nombre del objeto Transformer.
+- wdg1_node       barra del devanado 1.
+- wdg1_ph         nodos/fases conectados en el devanado 1.
+- wdg2_node       barra del devanado 2.
+- wdg2_ph         nodos/fases conectados en el devanado 2.
+- kv1, kva1       kV y kVA base del devanado 1.
+- kv2, kva2       kV y kVA base del devanado 2.
+- xhl             reactancia porcentual entre devanados high-low.
+- phases          numero de fases del transformador.
+- %imag           corriente de magnetizacion porcentual.
+- %loadloss       perdidas a plena carga en porcentaje.
+- %nloadloss      perdidas en vacio a tension nominal, en porcentaje.
+- conns           conexiones de devanados: wye, delta, LN o LL.
+- ppm_afloat      ppm de VA a tierra para evitar devanados flotantes.
+- nwindings       numero de devanados y terminales.
+- xfmrcode        nombre de XfmrCode previamente definido.
+- tap             tap en por unidad del devanado activo.
+
+Si xfmrcode tiene valor, se exporta el transformador usando XfmrCode.
+Si no, se exportan parametros explicitos.
+
+
+7.5 capacitores
+---------------
+Elemento OpenDSS: Capacitor.
+
+Campos:
+- id              nombre del objeto Capacitor.
+- start_node      primera barra del capacitor; equivale a bus1.
+- start_ph        nodos/fases explicitamente conectados en bus1.
+- kv              kV nominal; LL en 2/3 fases, real en otros casos.
+- kvar            kvar totales del banco o de sus pasos.
+- phases          numero de fases del capacitor.
+
+
+7.6 generadores
+---------------
+Elemento OpenDSS: Generator.
+
+Campos:
+- id              nombre del objeto Generator.
+- start_node      barra donde se conecta el generador; equivale a bus1.
+- start_ph        nodos/fases explicitamente conectados en bus1.
+- Phases          numero de fases; la potencia se reparte entre fases.
+- kV              tension nominal; LL en 2/3 fases, real en otros casos.
+- kW              kW base totales; positivos son potencia entregada.
+- PF              factor de potencia; negativo para factor adelantado.
+- daily           LoadShape diario usado para despacho diario.
+
+
+7.7 sistemas_fotovoltaicos
+--------------------------
+Elemento OpenDSS: PVSystem.
+
+Campos:
+- id              nombre del objeto PVSystem.
+- start_node      barra donde se conecta el PVSystem; equivale a bus1.
+- start_ph        nodos/fases explicitamente conectados en bus1.
+- Irradiance      irradiancia actual en kW/m2; base de los perfiles.
+- Pmpp            potencia maxima del arreglo a 1 kW/m2 y temperatura dada.
+- phases          numero de fases; la potencia se reparte entre fases.
+- kv              tension nominal; LL en 2/3 fases, real en otros casos.
+- Temperatur      temperatura fija usada con la curva Pmpp-temperatura.
+- kVA             potencia nominal del inversor en kVA.
+- EffCurve        XYCurve de eficiencia pu vs pu de kVA nominal.
+- daily           LoadShape diario usado como multiplicador de irradiancia.
+- Tdaily          TShape diario usado para temperatura del arreglo.
+
+Buenas practicas:
+- Un PV trifasico debe conectarse a un nodo/tramo trifasico compatible.
+- Verificar coherencia entre phases y start_ph.
+
+
+7.8 estacion_transformadora
+---------------------------
+Elemento OpenDSS: Circuit/Vsource.
+
+Campos:
+- id              nombre del Circuit o Vsource.
+- start_node      barra del terminal principal; equivale a bus1.
+- start_ph        nodos/fases explicitamente conectados en bus1.
+- pu              tension operativa en por unidad de basekv.
+- basekv          kV base de la fuente, normalmente linea-linea.
+- phases          numero de fases de la fuente.
+- r1, x1          resistencia/reactancia de secuencia positiva en ohms.
+- r0, x0          resistencia/reactancia de secuencia cero en ohms.
+
+
+--------------------------------------------------------------------
+8. APARATOS DE MANIOBRA Y PROTECCION
+--------------------------------------------------------------------
+
+Los aparatos se ubican sobre lineas y referencian el elemento controlado
+mediante MonObj/SwObj y MonTerm/SwTerm. Al hacer clic sobre un aparato
+en modo seleccion, OpenREiD alterna su estado abierto/cerrado.
+
+
+8.1 interruptores
+-----------------
+Capa: interruptores
+Elemento OpenDSS: SwtControl
+
+Campos:
+- id              nombre del objeto SwtControl.
+- MonObj          elemento monitoreado, si se registra en la capa.
+- MonTerm         terminal monitoreado, si se registra en la capa.
+- SwObj           interruptor/elemento controlado; SwitchedObj en DSS.
+- SwTerm          terminal del elemento controlado; SwitchedTerm en DSS.
+- Normal          estado normal al resetear: open o closed.
+- State           estado presente; al asignarlo fuerza el interruptor.
+
+OpenREiD sincroniza Normal y State cuando el usuario abre o cierra un
+interruptor manualmente. Para el flujo de potencia se exporta el estado
+operativo actual.
+
+
+8.2 fusibles
+------------
+Capa: fusibles
+Elemento OpenDSS: Fuse
+
+Campos:
+- id              nombre del objeto Fuse.
+- MonObj          elemento monitoreado por el fusible.
+- MonTerm         terminal del elemento monitoreado.
+- SwObj           elemento controlado; por defecto el monitoreado.
+- SwTerm          terminal del elemento controlado.
+- FuseCurve       TCC_Curve que determina el tiempo de fusion.
+- RatedCurr       multiplicador o amperios base de la curva TCC.
+- Delay           retardo fijo agregado al tiempo de la curva.
+- Normal          estado normal por fase para reset/modo.
+- State           estado actual por fase; fuerza apertura/cierre.
+
+En QGIS Normal y State se guardan como open o closed. OpenDSS requiere
+arrays por fase para Fuse.Normal y Fuse.State. OpenREiD genera esos
+arrays al exportar:
+
+  monofasico: [open]
+  bifasico:   [open open]
+  trifasico:  [open open open]
+
+No existe parametro DSS NumPhases para Fuse. Las fases se infieren del
+elemento controlado.
+
+
+8.3 reconectadores
+------------------
+Capa: reconectadores
+Elemento OpenDSS: Recloser
+
+Campos:
+- id              nombre del objeto Recloser.
+- MonObj          elemento monitoreado por TC/TP del reconectador.
+- MonTerm         terminal del elemento monitoreado.
+- SwObj           elemento controlado; por defecto el monitoreado.
+- SwTerm          terminal del elemento controlado.
+- PhFast          TCC_Curve para disparo rapido de fase.
+- PhDelay         TCC_Curve para disparo temporizado de fase.
+- PhTrip          multiplicador o amperios de pickup de fase.
+- PhInst          amperios de disparo instantaneo de fase.
+- TDPhFast        dial de tiempo de la curva rapida de fase.
+- TDPhDel         dial de tiempo de la curva temporizada de fase.
+- GrFast          TCC_Curve para disparo rapido de tierra.
+- GrDelay         TCC_Curve para disparo temporizado de tierra.
+- GrTrip          multiplicador o amperios de pickup de tierra.
+- GrInst          amperios de disparo instantaneo de tierra.
+- TDGrFast        dial de tiempo de la curva rapida de tierra.
+- TDGrDel         dial de tiempo de la curva temporizada de tierra.
+- NumFast         numero de operaciones rapidas antes de temporizadas.
+- Shots           numero total de disparos hasta bloqueo.
+- ReclInt         arreglo de intervalos de recierre en segundos.
+- Delay           retardo fijo agregado al tiempo de disparo.
+- Reset           tiempo, en segundos, para resetear el reconectador.
+- State           estado actual; open bloquea, closed cierra y resetea.
+
+Atencion: con ControlMode=Static, las protecciones pueden operar durante
+el flujo de potencia. Ajustar PhTrip y GrTrip para evitar disparos no
+deseados cuando el objetivo sea solo flujo de carga.
+
+
+8.4 reles
+---------
+Capa: reles
+Elemento OpenDSS: Relay
+
+Campos:
+- id              nombre del objeto Relay.
+- MonObj          elemento monitoreado por TC/TP del rele.
+- MonTerm         terminal del elemento monitoreado.
+- SwObj           elemento controlado; por defecto el monitoreado.
+- SwTerm          terminal del elemento controlado.
+- type            tipo legal: Current, Voltage, Reversepower, 46, 47, etc.
+- PhCurve         TCC_Curve que determina el disparo de fase.
+- GrCurve         TCC_Curve que determina el disparo de tierra.
+- PhTrip          multiplicador o amperios de pickup de fase.
+- GrTrip          multiplicador o amperios de pickup de tierra.
+- TDPhase         dial de tiempo de la curva de fase.
+- TDGround        dial de tiempo de la curva de tierra.
+- PhInst          disparo instantaneo de fase en A o kW segun tipo.
+- GrInst          disparo instantaneo de tierra en amperios.
+- OVCurve         TCC_Curve para rele de sobretension.
+- UVCurve         TCC_Curve para rele de subtension.
+- kvbase          base de tension del rele; LL en 3 fases, LN en 1 fase.
+- Reset           tiempo, en segundos, para resetear el contador.
+- Shots           numero de disparos hasta bloqueo.
+- ReclInt         arreglo de intervalos de recierre en segundos.
+- Delay           retardo de disparo para reles de tiempo definido.
+- BrkTime         tiempo fijo de interruptor agregado al disparo.
+- State           estado actual; open bloquea, closed cierra y resetea.
+
+
+--------------------------------------------------------------------
+9. LIBRERIAS (LIB)
+--------------------------------------------------------------------
+
+9.1 settings
+------------
+Configuracion global del caso.
+
+Campos:
+- id              identificador de la configuracion.
+- frequency       frecuencia usada para la solucion del circuito activo.
+- voltbases       tensiones base legales, normalmente linea-linea.
+- solu_mode       modo de solucion escrito en Master.dss.
+- control_mo      modo de control: OFF impide cambios; STATIC, EVENT o
+                  TIME ejecutan acciones segun la cola de controles.
+
+
+9.2 linecode
+------------
+Objeto OpenDSS: LineCode.
+
+Campos:
+- id              nombre del objeto LineCode.
+- nphases         numero de fases que representa el codigo de linea.
+- r1, x1          resistencia/reactancia positiva en ohms por longitud.
+- r0, x0          resistencia/reactancia cero en ohms por longitud.
+- c1, c0          capacitancia positiva/cero en nF por longitud.
+
+
+9.3 linegeometry
+----------------
+Objeto OpenDSS: LineGeometry.
+
+Campos:
+- id              nombre del objeto LineGeometry.
+- nconds          numero de conductores; definir antes de la geometria.
+- nphases         numero de fases; los demas conductores son neutros.
+- spacing         LineSpacing previamente definido; debe coincidir nconds.
+- wires           arreglo de WireData previamente definidos.
+- cncables        arreglo de CNData previamente definidos.
+- tscables        arreglo de TSData previamente definidos.
+- reduce          Yes/No; reduce neutros con reduccion de Kron.
+
+wires, cncables y tscables son alternativas: para una geometria usar un
+tipo de conductor/cable, no varios a la vez.
+
+
+9.4 linespacing
+---------------
+Objeto OpenDSS: LineSpacing.
+
+Campos:
+- id              nombre del objeto LineSpacing.
+- nconds          numero de conductores de la geometria.
+- nphases         numero de conductores de fase retenidos.
+- units           unidades de x y h: mi, kft, km, m, ft, in o cm.
+- x               arreglo de coordenadas X de los conductores.
+- h               arreglo de alturas de los conductores.
+
+
+9.5 wiredata
+------------
+Objeto OpenDSS: WireData.
+
+Campos:
+- id              nombre del objeto WireData.
+- rdc             resistencia DC en ohms por unidad de longitud.
+- runits          unidades de longitud de la resistencia.
+- diam            diametro; metodo alternativo para definir radio.
+- radunits        unidades del radio o diametro exterior.
+- normamps        ampacidad normal en amperios.
+
+
+9.6 cndata
+----------
+Objeto OpenDSS: CNData.
+
+Campos:
+- id              nombre del objeto CNData.
+- runits          unidades de longitud para resistencias.
+- radunits        unidades para radios y diametros.
+- gmrunits        unidades del radio medio geometrico, GMR.
+- inslayer        espesor de la capa de aislacion.
+- diains          diametro sobre la aislacion.
+- diacable        diametro exterior del cable.
+- epsr            permitividad relativa de la aislacion.
+- rac             resistencia AC a 60 Hz por unidad de longitud.
+- diam            diametro; metodo alternativo para definir radio.
+- normamps        ampacidad normal en amperios.
+- gmrac           GMR a 60 Hz del conductor central.
+- rstrand         resistencia AC de cada hilo del neutro concentrico.
+- gmrstrand       GMR de cada hilo del neutro concentrico.
+- diastrand       diametro de cada hilo del neutro concentrico.
+- k               numero de hilos del neutro concentrico.
+
+
+9.7 tsdata
+----------
+Objeto OpenDSS: TSData.
+
+Campos:
+- id              nombre del objeto TSData.
+- runits          unidades de longitud para resistencias.
+- radunits        unidades para radios y diametros.
+- gmrunits        unidades del radio medio geometrico, GMR.
+- inslayer        espesor de la capa de aislacion.
+- diains          diametro sobre la aislacion.
+- diacable        diametro exterior del cable.
+- epsr            permitividad relativa de la aislacion.
+- rac             resistencia AC a 60 Hz por unidad de longitud.
+- diam            diametro; metodo alternativo para definir radio.
+- normamps        ampacidad normal en amperios.
+- gmrac           GMR a 60 Hz del conductor central.
+- diashield       diametro sobre la pantalla de cinta.
+- tapelayer       espesor de la pantalla de cinta.
+- tapelap         solape de la cinta en porcentaje.
+
+
+9.8 loadshape
+-------------
+Objeto OpenDSS: LoadShape.
+
+Campos:
+- id              nombre del objeto LoadShape.
+- npts            numero maximo de puntos esperados en la curva.
+- interval        intervalo fijo en horas; 0 usa tiempos variables.
+- mult            arreglo de multiplicadores de potencia activa.
+- csvfile         archivo CSV de entrada con hora/mult o solo mult.
+
+Para calculos 24 hs, las curvas referenciadas por daily deberian tener
+24 puntos. Si se importa desde csvfile, OpenREiD intenta persistir los
+datos en mult.
+
+
+9.9 tshape
+----------
+Objeto OpenDSS: TShape.
+
+Campos:
+- id              nombre del objeto TShape.
+- npts            numero maximo de puntos esperados.
+- temp            arreglo de temperaturas de la curva.
+- csvfile         archivo CSV de entrada con hora/temp o solo temp.
+
+PVSystem.Tdaily referencia esta capa.
+
+
+9.10 xycurve
+------------
+Objeto OpenDSS: XYCurve.
+
+Campos:
+- id              nombre del objeto XYCurve.
+- npts            numero maximo de puntos esperados en la curva.
+- points          valores [x1,y1,x2,y2,...] de la curva.
+- csvfile         archivo CSV de entrada con puntos X,Y.
+
+OpenREiD exporta points como Xarray/Yarray.
+
+
+9.11 tcccurve
+-------------
+Objeto OpenDSS: TCC_Curve.
+
+Campos:
+- id              nombre del objeto TCC_Curve.
+- npts            numero de puntos esperados en los arreglos.
+- c_array         arreglo de corrientes o tensiones.
+- t_array         arreglo de tiempos en segundos.
+
+Usada por fusibles, reconectadores y reles cuando corresponda.
+
+
+9.12 xfmrcode
+-------------
+Objeto OpenDSS: XfmrCode.
+
+Campos:
+- id              nombre del objeto XfmrCode.
+- phases          numero de fases del transformador.
+- windings        numero de devanados y terminales.
+- kvs             arreglo de kV nominales por devanado.
+- kvas            arreglo de kVA nominales por devanado.
+- conns           arreglo de conexiones por devanado.
+- %rs             arreglo de resistencias porcentuales por devanado.
+- xhl             reactancia porcentual H-L sobre base kVA del devanado 1.
+- xht             reactancia porcentual H-T sobre base kVA del devanado 1.
+- xlt             reactancia porcentual L-T sobre base kVA del devanado 1.
+- maxtap          tap maximo en por unidad del devanado activo.
+- mintap          tap minimo en por unidad del devanado activo.
+- %loadloss       perdidas a plena carga en porcentaje.
+- %nloadloss      perdidas en vacio a tension nominal, en porcentaje.
+- ppm_afloat      ppm de VA a tierra para evitar devanados flotantes.
+- %imag           corriente de magnetizacion porcentual.
+
+
+--------------------------------------------------------------------
+10. BUENAS PRACTICAS DE MODELADO
+--------------------------------------------------------------------
+
+- Mantener coherencia entre phases y las fases de bus: start_ph,
+  end_ph, wdg*_ph, etc.
+- Usar notacion de fases compatible con OpenDSS: 1, 2, 3 y 4 cuando se
+  represente neutro/conductor adicional.
+- Conectar sistemas fotovoltaicos trifasicos a nodos/tramos trifasicos.
+- Si una linea usa Geometry, revisar coherencia entre LineGeometry,
+  LineSpacing y WireData/CNData/TSData.
+- Para 24 hs, verificar que las curvas referenciadas existan y tengan
+  datos horarios adecuados.
+- Ajustar protecciones si se usa ControlMode=Static; pueden abrir la red
+  durante un flujo de potencia.
+- Evitar depender de archivos CSV externos despues de importar; revisar
+  que mult, temp o points hayan quedado persistidos.
+- Usar nombres de curvas exactamente coincidentes entre elementos y LIB.
+
+
+--------------------------------------------------------------------
+11. PROBLEMAS FRECUENTES
+--------------------------------------------------------------------
+
+El PV no varia con la hora
+  Revisar daily, Tdaily, EffCurve, curvas asociadas y coherencia de
+  fases/nodo de conexion.
+
+Al abrir un interruptor desaparece el flujo en toda la red
+  Revisar reconectadores, reles o fusibles que puedan estar operando.
+  En ControlMode=Static las protecciones pueden disparar.
+
+No aparece el selector horario
+  Debe existir un resultado 24 hs y el grupo CALC/FLUJO DE POTENCIA debe
+  estar visible.
+
+Curva no encontrada
+  Verificar nombres en LoadShape, TShape, XYCurve y TCC_Curve.
+
+Un fusible no abre todas las fases
+  En QGIS usar State=open. OpenREiD exporta el array por fase segun el
+  elemento controlado. No usar NumPhases en el DSS del Fuse.
+
+No compila el DSS exportado
+  Revisar librerias referenciadas, nombres NULL, fases de buses y campos
+  obligatorios de cada elemento.
+
+
+--------------------------------------------------------------------
+12. NOTAS DE COMPATIBILIDAD
+--------------------------------------------------------------------
+
+- OpenREiD usa AltDSS-Python como interfaz OpenDSS en Python.
+- El plugin esta orientado a QGIS 3.40 o superior.
+- Los resultados actuales se guardan como Shapefile dentro del proyecto.
+- Las series 24 hs se almacenan como texto CSV compacto en campos de la
+  capa de resultados.
+- El modelo .reid mantiene la red y sus librerias como capas QGIS.

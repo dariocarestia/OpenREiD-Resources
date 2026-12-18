@@ -1,0 +1,1 @@
+New Recloser.6b0e68be-c8d1-4098-be91-c91f5a2f1bc9 MonitoredObj=Line.lohl632_671 MonitoredTerm=1 SwitchedObj=Line.lohl632_671 SwitchedTerm=1 PhaseFast=101 PhaseDelayed=133 PhaseTrip=100.0 PhaseInst=0.0 TDPhFast=1.0 TDPhDelayed=1.0 GroundTrip=600.0 GroundInst=0.0 TDGrFast=1.0 TDGrDelayed=1.0 NumFast=1 Shots=4 RecloseIntervals=[2. 2. 5.] Delay=0.042 Reset=15.0 State=closed

@@ -1,0 +1,5 @@
+New Load.ymed phases=3 bus1=load_y_med.1.2.3 kv=0.48 kw=150.0 pf=0.92 status=Variable model=1 CVRwatts=1.0 CVRvars=2.0 class=1 conn=wye
+New Load.ylow phases=3 bus1=load_y_low.1.2.3 kv=0.208 kw=30.0 pf=0.9 status=Variable model=1 CVRwatts=1.0 CVRvars=2.0 class=1 conn=delta
+New Load.housea phases=1 bus1=load_a.1.0 kv=0.12 kw=2.5 pf=0.85 status=Variable model=1 CVRwatts=1.0 CVRvars=2.0 class=1 conn=wye
+New Load.houseb phases=1 bus1=load_b.2.0 kv=0.12 kw=2.5 pf=0.85 status=Variable model=1 CVRwatts=1.0 CVRvars=2.0 class=1 conn=wye
+New Load.load2w phases=3 bus1=load_2w.1.2.3 kv=0.48 kw=60.0 pf=0.95 status=Variable model=1 CVRwatts=1.0 CVRvars=2.0 class=1 conn=wye

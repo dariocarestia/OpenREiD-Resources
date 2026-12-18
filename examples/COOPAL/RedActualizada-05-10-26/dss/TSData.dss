@@ -1,0 +1,4 @@
+New TSData.ts_al400_15kv Runits=km Radunits=mm GMRunits=mm InsLayer=6.5 DiaIns=36.2 DiaCable=52.0 EpsR=2.25 Rac=0.102 diam=23.2 normamps=501 GMRac=8.866 DiaShield=46.5 TapeLayer=0.30 TapeLap=20
+New TSData.ts_al240_15kv Runits=km Radunits=mm GMRunits=mm InsLayer=5.8 DiaIns=31.0 DiaCable=44.0 EpsR=2.25 Rac=0.160 diam=18.0 normamps=395 GMRac=6.85 DiaShield=39.0 TapeLayer=0.25 TapeLap=20
+New TSData.ts_al185_15kv Runits=km Radunits=mm GMRunits=mm InsLayer=5.2 DiaIns=28.5 DiaCable=40.5 EpsR=2.25 Rac=0.205 diam=16.2 normamps=340 GMRac=6.10 DiaShield=35.8 TapeLayer=0.23 TapeLap=20
+New TSData.ts_al120_15kv Runits=km Radunits=mm GMRunits=mm InsLayer=4.6 DiaIns=24.5 DiaCable=35.5 EpsR=2.25 Rac=0.320 diam=12.5 normamps=255 GMRac=4.75 DiaShield=31.0 TapeLayer=0.20 TapeLap=20
