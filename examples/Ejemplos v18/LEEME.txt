@@ -1,0 +1,177 @@
+Ejemplos migrados al esquema 18 (OpenREiD 1.4.0) con tools/migrar_ejemplos.py
+Fecha: 2026-12-18 17:06. Los originales no se modificaron.
+Cada red se cargó sobre el template vigente; los campos nuevos quedan vacíos (valor por
+defecto de OpenDSS), los campos ajenos al esquema se conservan como atributos auxiliares,
+los resultados de cálculo se descartaron (se recalculan) y se verificó el flujo de potencia.
+
+- COOPAL\COOPAL-OpenREiD\COOPALn-arreglado.reid (esquema 2) -> COOPALn-arreglado-v18.reid: flujo OK: 60 barras, 58 líneas
+    cndata: no existía en el original, queda vacía
+    tcccurve: no existía en el original, queda vacía
+    tsdata: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- COOPAL\COOPAL-OpenREiD\COOPALn.reid (esquema 2) -> COOPALn-v18.reid: flujo OK: 60 barras, 58 líneas
+    cndata: no existía en el original, queda vacía
+    tcccurve: no existía en el original, queda vacía
+    tsdata: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- COOPAL\RedActualizada-16-03-26\COOPAL-SCHEMA_VERSION_3.reid (esquema 3) -> COOPAL-SCHEMA_VERSION_3-v18.reid: flujo OK: 680 barras, 617 líneas
+    tcccurve: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- COOPAL\RedActualizada-16-03-26\COOPAL.reid (esquema 2) -> COOPAL-v18.reid: flujo OK: 680 barras, 617 líneas
+    cndata: no existía en el original, queda vacía
+    tcccurve: no existía en el original, queda vacía
+    tsdata: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- Ejemplos v11\13n-1.3.reid (esquema 11) -> 13n-1.3-v18.reid: flujo OK: 22 barras, 19 líneas
+- Ejemplos v11\cooperativa-feeder-v11.reid (esquema 11) -> cooperativa-feeder-v18.reid: flujo OK: 136 barras, 105 líneas
+- Ejemplos v11\DECSA 18-11-26 Estado Normal v11.reid (esquema 11) -> DECSA 18-11-26 Estado Normal-v18.reid: flujo OK: 2467 barras, 1960 líneas
+- Ejemplos v11\Decsa+PV+Capacitor+Gen-v11.reid (esquema 11) -> Decsa+PV+Capacitor+Gen-v18.reid: flujo OK: 2285 barras, 1853 líneas
+- Ejemplos v11\DSS-13Nodos-GB-PVyCap-v11.reid (esquema 11) -> DSS-13Nodos-GB-PVyCap-v18.reid: flujo OK: 22 barras, 19 líneas
+- Ejemplos v11\Trafo-3-v11.reid (esquema 11) -> Trafo-3-v18.reid: flujo OK: 14 barras, 8 líneas
+- Ejemplos v12\DecsaNuevo.reid (esquema 12) -> DecsaNuevo-v18.reid: flujo OK: 2470 barras, 1960 líneas
+- Ejemplos v2\Decsa+PV+Capacitor+Gen+Algarrobo.reid (esquema 2) -> -: NO MIGRADA: Transformadores inválidos:
+Transformer.idseta_179: no existen las barras x_179.
+Transformer.idseta_185: no existen las barras x_185.
+Transformer.idseta_180: no existen las barras x_180.
+Transformer.idseta_217: no existen las barras x_217.
+Transformer.idseta_169: no existen las barras x_169.
+Transformer.idseta_21: no existen las barras x_21.
+Transformer.idseta_153: no existen las barras x_153.
+Transformer.idseta_201: no existen las barras x_201.
+Transformer.idseta_155: no existen las barras x_155.
+Transformer.idseta_191: no existen las barras x_191.
+Transformer.idseta_176: no existen las barras x_176.
+Transformer.idseta_177: no existen las barras x_177.
+Transformer.idseta_175: no existen las barras x_175.
+Transformer.idseta_167: no existen las barras x_167.
+Transformer.idseta_157: no existen las barras x_157.
+Transformer.idseta_164: no existen las barras x_164.
+Transformer.idseta_154: no existen las barras x_154.
+Transformer.idseta_181: no existen las barras x_181.
+Transformer.idseta_161: no existen las barras x_161.
+Transformer.idseta_160: no existen las barras x_160.
+Transformer.idseta_188: no existen las barras x_188.
+Transformer.idseta_163: no existen las barras x_163.
+Transformer.idseta_260: no existen las barras x_260.
+Transformer.idseta_265: no existen las barras x_265.
+Transformer.idseta_213: no existen las barras x_213.
+Transformer.idseta_184: no existen las barras x_184.
+Transformer.idseta_214: no existen las barras x_214.
+Transformer.idseta_215: no existen las barras x_215.
+Transformer.idseta_187: no existen las barras x_187.
+Transformer.idseta_189: no existen las barras x_189.
+Transformer.idseta_219: no existen las barras x_219.
+Transformer.idseta_183: no existen las barras x_183.
+Transformer.idseta_218: no existen las barras x_218.
+Transformer.idseta_178: no existen las barras x_178.
+Transformer.idseta_159: no existen las barras x_159.
+Transformer.idseta_1046: no existen las barras x_1046.
+Transformer.idseta_172: no existen las barras x_172.
+Transformer.idseta_171: no existen las barras x_171.
+Transformer.idseta_216: no existen las barras x_216.
+Transformer.idseta_186: no existen las barras x_186.
+Transformer.idseta_7005: no existen las barras lado_baja, x_7005.
+Transformer.idseta_7003: no existen las barras lado_baja, x_7003.
+Transformer.idseta_7002: no existen las barras x_7002.
+Transformer.idseta_7001: no existen las barras lado_baja, x_7000.
+Transformer.idseta_101: no existen las barras x_101.
+- Ejemplos v5\13n-Aparatos-de-maniobra-v5.reid (esquema 5) -> 13n-Aparatos-de-maniobra-v18.reid: flujo OK: 22 barras, 19 líneas
+- Ejemplos v5\cooperativa-feeder-libreriaspvsystem-dark-hc-v5.reid (esquema 5) -> cooperativa-feeder-libreriaspvsystem-dark-hc-v18.reid: flujo OK: 136 barras, 105 líneas
+- Ejemplos v5\Decsa+PV+Capacitor+Gen-v5.reid (esquema 5) -> Decsa+PV+Capacitor+Gen-v5-v18.reid: flujo OK: 2285 barras, 1853 líneas
+- Ejemplos v6\13n-Aparatos-de-maniobra-v6.reid (esquema 6) -> 13n-Aparatos-de-maniobra-v6-v18.reid: flujo OK: 22 barras, 19 líneas
+- Ejemplos v6\cooperativa-feeder-v6.reid (esquema 6) -> cooperativa-feeder-v6-v18.reid: flujo OK: 136 barras, 105 líneas
+- Ejemplos v6\Decsa+PV+Capacitor+Gen-v6.reid (esquema 6) -> Decsa+PV+Capacitor+Gen-v6-v18.reid: flujo OK: 2285 barras, 1853 líneas
+- Ejemplos v6\Trafo-3.reid (esquema 6) -> Ejemplos v6-Trafo-3-v18.reid: flujo OK: 14 barras, 8 líneas
+- Ejemplos v7\13n-Aparatos-de-maniobra-GB-v7.reid (esquema 7) -> 13n-Aparatos-de-maniobra-GB-v18.reid: flujo OK: 22 barras, 19 líneas
+- Ejemplos v7\13n-Aparatos-de-maniobra-v7.reid (esquema 7) -> 13n-Aparatos-de-maniobra-v7-v18.reid: flujo OK: 22 barras, 19 líneas
+- Ejemplos v7\cooperativa-feeder-v7.reid (esquema 7) -> cooperativa-feeder-v7-v18.reid: flujo OK: 136 barras, 105 líneas
+- Ejemplos v7\Decsa+PV+Capacitor+Gen-v6.reid (esquema 7) -> Ejemplos v7-Decsa+PV+Capacitor+Gen-v6-v18.reid: flujo OK: 2285 barras, 1853 líneas
+- Ejemplos v7\Trafo-3.reid (esquema 7) -> Ejemplos v7-Trafo-3-v18.reid: flujo OK: 14 barras, 8 líneas
+- openreid\13n-Aparatos-de-maniobra-v5.reid (esquema -) -> -: idéntica a Ejemplos v5\13n-Aparatos-de-maniobra-v5.reid, no se repite
+- openreid\13n-balanc-v2.reid (esquema 2) -> 13n-balanc-v18.reid: flujo OK: 12 barras, 10 líneas
+    cndata: no existía en el original, queda vacía
+    tcccurve: no existía en el original, queda vacía
+    tsdata: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- openreid\13n-switch-modificado-niveles-stwcontrol-normamps-pvsy-apdemaniobra-v4.reid (esquema 4) -> 13n-switch-modificado-niveles-stwcontrol-normamps-pvsy-apdemaniobra-v18.reid: flujo OK: 22 barras, 19 líneas
+- openreid\13n-switch-modificado-niveles-stwcontrol-normamps-pvsy-apdemaniobra-v5.reid (esquema 5) -> 13n-switch-modificado-niveles-stwcontrol-normamps-pvsy-apdemaniobra-v5-v18.reid: flujo OK: 22 barras, 19 líneas
+- openreid\13n-v2.reid (esquema 2) -> 13n-v18.reid: flujo OK: 21 barras, 18 líneas
+    cndata: no existía en el original, queda vacía
+    tcccurve: no existía en el original, queda vacía
+    tsdata: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- openreid\13n-v3.reid (esquema 3) -> 13n-v3-v18.reid: flujo OK: 21 barras, 18 líneas
+    tcccurve: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- openreid\cooperativa-feeder-libreriaspvsystem-dark-hc-v2.reid (esquema 2) -> cooperativa-feeder-libreriaspvsystem-dark-hc-v2-v18.reid: flujo OK: 136 barras, 105 líneas
+    cndata: no existía en el original, queda vacía
+    tcccurve: no existía en el original, queda vacía
+    tsdata: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- openreid\cooperativa-feeder-libreriaspvsystem-dark-hc-v5.reid (esquema -) -> -: idéntica a Ejemplos v5\cooperativa-feeder-libreriaspvsystem-dark-hc-v5.reid, no se repite
+- openreid\cooperativa-feeder-libreriaspvsystem-dark-v2.reid (esquema 2) -> cooperativa-feeder-libreriaspvsystem-dark-v18.reid: flujo OK: 136 barras, 105 líneas
+    cndata: no existía en el original, queda vacía
+    tcccurve: no existía en el original, queda vacía
+    tsdata: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- openreid\cooperativa-feeder-libreriaspvsystem-dark1-v2.reid (esquema 2) -> cooperativa-feeder-libreriaspvsystem-dark1-v18.reid: flujo OK: 136 barras, 105 líneas
+    cndata: no existía en el original, queda vacía
+    tcccurve: no existía en el original, queda vacía
+    tsdata: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- openreid\cooperativa-feeder-libreriaspvsystem-v2.reid (esquema 2) -> cooperativa-feeder-libreriaspvsystem-v18.reid: flujo OK: 136 barras, 105 líneas
+    cndata: no existía en el original, queda vacía
+    tcccurve: no existía en el original, queda vacía
+    tsdata: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- openreid\cooperativa-feeder-v2.reid (esquema 2) -> cooperativa-feeder-v2-v18.reid: flujo OK: 136 barras, 105 líneas
+    cndata: no existía en el original, queda vacía
+    tcccurve: no existía en el original, queda vacía
+    tsdata: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- openreid\Decsa+PV+Capacitor+Gen-dark-v2.reid (esquema 2) -> Decsa+PV+Capacitor+Gen-dark-v18.reid: flujo OK: 2285 barras, 1853 líneas
+    cndata: no existía en el original, queda vacía
+    tcccurve: no existía en el original, queda vacía
+    tsdata: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- openreid\Decsa+PV+Capacitor+Gen-v2.reid (esquema 2) -> Decsa+PV+Capacitor+Gen-v2-v18.reid: flujo OK: 2285 barras, 1853 líneas
+    cndata: no existía en el original, queda vacía
+    tcccurve: no existía en el original, queda vacía
+    tsdata: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- openreid\Decsa+PV+Capacitor+Gen-v4.reid (esquema 4) -> Decsa+PV+Capacitor+Gen-v4-v18.reid: flujo OK: 2285 barras, 1853 líneas
+- openreid\Decsa+PV+Capacitor+Gen-v5.reid (esquema -) -> -: idéntica a Ejemplos v5\Decsa+PV+Capacitor+Gen-v5.reid, no se repite
+- openreid\Decsa-Completo-v3.reid (esquema 3) -> Decsa-Completo-v18.reid: flujo OK: 2282 barras, 1850 líneas
+    tcccurve: no existía en el original, queda vacía
+    fusibles: no existía en el original, queda vacía
+    reconectadores: no existía en el original, queda vacía
+    reles: no existía en el original, queda vacía
+- openreid\ErrorDePython-v5.reid (esquema -) -> -: excluida (no es un ejemplo)
