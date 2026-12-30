@@ -1,4 +1,4 @@
-Ejemplos migrados al esquema 18 (OpenREiD 1.4.0) con tools/migrar_ejemplos.py
+Ejemplos migrados al esquema 18 (OpenREiD 1.4.1) con tools/migrar_ejemplos.py
 Fecha: 2026-12-18 17:18. Los originales no se modificaron.
 Cada red se cargó sobre el template vigente; los campos nuevos quedan vacíos (valor por
 defecto de OpenDSS), los campos ajenos al esquema se conservan como atributos auxiliares,
